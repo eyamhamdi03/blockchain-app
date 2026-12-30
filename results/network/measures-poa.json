@@ -1,0 +1,273 @@
+{
+  "date": "2026-12-30T21:25:56.159Z",
+  "conditions": {
+    "network": "PoA (Clique)",
+    "geth": "1.11.6-ea9e62ca",
+    "os": "Windows 11 Home Single Language",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz",
+    "logicalCores": 8,
+    "ramGB": 16,
+    "cliquePeriod": 5
+  },
+  "summary": {
+    "blockTimeSeconds": {
+      "n": 30,
+      "mean": 5,
+      "std": 0,
+      "min": 5,
+      "max": 5
+    },
+    "confirmationSecondsUniversity": {
+      "n": 20,
+      "mean": 4.08113052,
+      "std": 1.2782598709826376,
+      "min": 1.6283341999999974,
+      "max": 6.008951899999996
+    },
+    "confirmationSecondsVerifier": {
+      "n": 20,
+      "mean": 4.07809019,
+      "std": 1.2781791281507835,
+      "min": 1.6284398000000002,
+      "max": 6.009217099999998
+    },
+    "distinctBlocksUsed": 11,
+    "cpuPercentOfOneCore": {
+      "university": {
+        "n": 12,
+        "mean": 1.6297107403634652,
+        "std": 0.9590918544020579,
+        "min": 0.2981514609421586,
+        "max": 3.1038599283724633
+      },
+      "ministry": {
+        "n": 12,
+        "mean": 0.2336973079213506,
+        "std": 0.4606683289395439,
+        "min": 0,
+        "max": 1.5516212452755123
+      },
+      "verifier": {
+        "n": 12,
+        "mean": 1.784829879322028,
+        "std": 1.1545245584137358,
+        "min": 0,
+        "max": 3.740549144448866
+      }
+    }
+  },
+  "raw": {
+    "blocks": {
+      "firstBlock": 129,
+      "lastBlock": 158,
+      "intervals": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "producers": {
+        "ministry": 10,
+        "university": 10,
+        "verifier": 10
+      },
+      "uncles": 0,
+      "difficulty": {
+        "first": 2,
+        "last": 2
+      }
+    },
+    "transactions": [
+      {
+        "hash": "0x68283e4362cde7e7be75f03f109b4cb6f9d27d3061a8190b92de07ab28591500",
+        "block": 147,
+        "university": 3.7152681000000003,
+        "verifier": 3.7155225
+      },
+      {
+        "hash": "0x3e6f5bdb5e43267409653919a1f877f78bb204e30236c5a1cfb3d2b5ca535d08",
+        "block": 147,
+        "university": 2.2964965999999993,
+        "verifier": 2.2970531000000003
+      },
+      {
+        "hash": "0x40a446b2322d0831f41a234485634463f033a6bca3a2c6f0dff58ab72e0e0c1c",
+        "block": 148,
+        "university": 2.4638472,
+        "verifier": 2.463723899999999
+      },
+      {
+        "hash": "0x1d0faf486d2e576d701a1b169f1469d02a87b77287e12c50bf9413865daabbb5",
+        "block": 149,
+        "university": 5.186446000000002,
+        "verifier": 5.1866615000000005
+      },
+      {
+        "hash": "0x6ed1db7e469d4bd1f7de0b5cecdf544dfcb41c56be17a13619389ea8edf0c91e",
+        "block": 151,
+        "university": 5.427398400000002,
+        "verifier": 5.427261999999999
+      },
+      {
+        "hash": "0xa21e694c7de7a28eded9456dfb82874104a7e85039a4a37742634f58e1e8d135",
+        "block": 151,
+        "university": 4.919578300000001,
+        "verifier": 4.919741200000001
+      },
+      {
+        "hash": "0xca605b4a923780c7e63e9cf2cda7e85415469ff206c0f6409dc09de5be86ee35",
+        "block": 151,
+        "university": 4.9153598999999994,
+        "verifier": 4.915536400000001
+      },
+      {
+        "hash": "0x19e5e412173d5ea5683b6c0ce4cbb6fe89d0c5db08905e6fa4c3e8d07a2a1065",
+        "block": 152,
+        "university": 6.008951899999996,
+        "verifier": 6.009217099999998
+      },
+      {
+        "hash": "0x2c617575ad2422cdc2772ceb23f7854394a7ac12bb26f01a6829311f8aa43756",
+        "block": 152,
+        "university": 3.9695894999999983,
+        "verifier": 3.9104028
+      },
+      {
+        "hash": "0x413bc18f697d868c42136d68593eeb17097f597fd85af420f8fb93bbbbe56768",
+        "block": 152,
+        "university": 3.5878021000000007,
+        "verifier": 3.528565499999997
+      },
+      {
+        "hash": "0x5cc5f40883a70648d5fb26c54d7abe5e02d63bf1481376e3c1dd1c6a19945cea",
+        "block": 153,
+        "university": 5.3891774,
+        "verifier": 5.3891486
+      },
+      {
+        "hash": "0x765093ff4cd5325f0a3049380490dc7cbe4699d56498ae9d1758f554a238138c",
+        "block": 153,
+        "university": 4.470714599999999,
+        "verifier": 4.470834999999999
+      },
+      {
+        "hash": "0x821e3fbb57e40992e78eb82ae66ece508084cf2b539141feb359142c0e630547",
+        "block": 154,
+        "university": 5.8785798,
+        "verifier": 5.8783930000000035
+      },
+      {
+        "hash": "0x1d566e4ce936d70e4497d9ae44563823ae38728d5c80b1dc8bb233f92b85ab26",
+        "block": 154,
+        "university": 4.817595800000003,
+        "verifier": 4.817183400000002
+      },
+      {
+        "hash": "0xcf721501937e8ac4c3089147560ad0fe201d4a9e9094a7ad365fa0c37adff1ec",
+        "block": 155,
+        "university": 3.2105288,
+        "verifier": 3.210015499999994
+      },
+      {
+        "hash": "0x4d061bceaaad3f24da1e98acf1bfbd7ca47ac9e5bb3761eeed9c7144b7e39d0e",
+        "block": 156,
+        "university": 3.4090484000000068,
+        "verifier": 3.4088333000000057
+      },
+      {
+        "hash": "0xbe6ef549661558d203890d845800d2a9b778ae90a6c3bf38944d774fab22fabe",
+        "block": 156,
+        "university": 1.6283341999999974,
+        "verifier": 1.6284398000000002
+      },
+      {
+        "hash": "0xa75e3a0fec50b966bd5bb3024deda7d87a59b3a3d017b310ff5074bb8bfe48aa",
+        "block": 157,
+        "university": 4.544066899999998,
+        "verifier": 4.599520799999999
+      },
+      {
+        "hash": "0x62256f761349e47a654a6318af30c6e66d7e3841270bfc864998595ba7790e66",
+        "block": 157,
+        "university": 2.2592079999999988,
+        "verifier": 2.314491600000001
+      },
+      {
+        "hash": "0x7c8241c6c3954eb80ebd13d97f8c4567c865f9fb687bc06e3ce6b306de134db8",
+        "block": 158,
+        "university": 3.5246184999999968,
+        "verifier": 3.471256800000003
+      }
+    ],
+    "cpuPercentOfOneCore": [
+      [
+        0.31037827352085356,
+        0.9112519809825673,
+        0.934207910952097,
+        1.5740187288304444,
+        1.232114467408585,
+        3.1038599283724633,
+        1.5516212452755123,
+        1.8680445151033387,
+        2.1886191802626342,
+        0.2981514609421586,
+        2.481635894381576,
+        3.1026252983293556
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.31834460803820136,
+        1.5516212452755123,
+        0.6160572337042926,
+        0.31834460803820136,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6013579049466538,
+        0.2971473851030111,
+        2.802623732856291,
+        0,
+        0.6160572337042926,
+        3.740549144448866,
+        2.784961209468868,
+        2.1860095389507155,
+        2.1687226422602466,
+        2.186444046909163,
+        1.8463371054198927,
+        2.1877486077963404
+      ]
+    ]
+  }
+}
