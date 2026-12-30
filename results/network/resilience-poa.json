@@ -1,0 +1,1562 @@
+{
+  "date": "2026-12-30T21:12:24.784Z",
+  "network": "PoA (Clique)",
+  "tests": [
+    {
+      "name": "node stopped then restarted",
+      "steps": [
+        {
+          "seconds": 0.2,
+          "text": "Before: three nodes synchronized",
+          "nodes": [
+            {
+              "actor": "university",
+              "block": 97,
+              "hash": "0xdbcabd9d966be8c74024b0abf8244043b9de0f947a916c23b0e1ab0cce445817",
+              "peers": 2,
+              "pending": 0
+            },
+            {
+              "actor": "ministry",
+              "block": 97,
+              "hash": "0xdbcabd9d966be8c74024b0abf8244043b9de0f947a916c23b0e1ab0cce445817",
+              "peers": 2,
+              "pending": 0
+            },
+            {
+              "actor": "verifier",
+              "block": 97,
+              "hash": "0xdbcabd9d966be8c74024b0abf8244043b9de0f947a916c23b0e1ab0cce445817",
+              "peers": 2,
+              "pending": 0
+            }
+          ]
+        },
+        {
+          "seconds": 0.7,
+          "text": "Verifier stopped (process killed)"
+        },
+        {
+          "seconds": 19.8,
+          "text": "While stopped: transaction 0x7dbac225a20b mined in block 98",
+          "nodes": [
+            {
+              "actor": "university",
+              "block": 101,
+              "hash": "0xdb977573432aea786d837e0ca066fb2c98b59aca08a5a20d8429ee3c48e4579e",
+              "peers": 1,
+              "pending": 0
+            },
+            {
+              "actor": "ministry",
+              "block": 101,
+              "hash": "0xdb977573432aea786d837e0ca066fb2c98b59aca08a5a20d8429ee3c48e4579e",
+              "peers": 1,
+              "pending": 0
+            },
+            {
+              "actor": "verifier",
+              "state": "stopped"
+            }
+          ]
+        },
+        {
+          "seconds": 30.3,
+          "text": "Restarted, linked again and synchronized",
+          "nodes": [
+            {
+              "actor": "university",
+              "block": 103,
+              "hash": "0xababcf9d76556297568408799bcf88995b6d612549b2b10f4659678b2fc00980",
+              "peers": 2,
+              "pending": 0
+            },
+            {
+              "actor": "ministry",
+              "block": 103,
+              "hash": "0xababcf9d76556297568408799bcf88995b6d612549b2b10f4659678b2fc00980",
+              "peers": 2,
+              "pending": 0
+            },
+            {
+              "actor": "verifier",
+              "block": 103,
+              "hash": "0xababcf9d76556297568408799bcf88995b6d612549b2b10f4659678b2fc00980",
+              "peers": 2,
+              "pending": 0
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "blockAtRestart": 97,
+        "resyncSeconds": 10.445,
+        "missedTransactionVisible": true
+      }
+    },
+    {
+      "name": "node disconnected for a short time",
+      "steps": [
+        {
+          "seconds": 31.3,
+          "text": "Ministry isolated around block 103, still running"
+        },
+        {
+          "seconds": 51.4,
+          "text": "After 20 s of isolation",
+          "nodes": [
+            {
+              "actor": "university",
+              "block": 107,
+              "hash": "0x8c804c70f79619623ffccee66eb6166450d98b8927c44c565fb5103ab1cbe1c7",
+              "peers": 1,
+              "pending": 0
+            },
+            {
+              "actor": "ministry",
+              "block": 104,
+              "hash": "0xc3e7f0c0c2fa20c94abef8f2238ee3df89bdf0de670d000476e21c3d62c5235f",
+              "peers": 0,
+              "pending": 0
+            },
+            {
+              "actor": "verifier",
+              "block": 107,
+              "hash": "0x8c804c70f79619623ffccee66eb6166450d98b8927c44c565fb5103ab1cbe1c7",
+              "peers": 1,
+              "pending": 0
+            }
+          ]
+        },
+        {
+          "seconds": 51.7,
+          "text": "Reconnected and synchronized",
+          "nodes": [
+            {
+              "actor": "university",
+              "block": 107,
+              "hash": "0x8c804c70f79619623ffccee66eb6166450d98b8927c44c565fb5103ab1cbe1c7",
+              "peers": 2,
+              "pending": 0
+            },
+            {
+              "actor": "ministry",
+              "block": 107,
+              "hash": "0x8c804c70f79619623ffccee66eb6166450d98b8927c44c565fb5103ab1cbe1c7",
+              "peers": 2,
+              "pending": 0
+            },
+            {
+              "actor": "verifier",
+              "block": 107,
+              "hash": "0x8c804c70f79619623ffccee66eb6166450d98b8927c44c565fb5103ab1cbe1c7",
+              "peers": 2,
+              "pending": 0
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "convergenceSeconds": 0.279,
+        "reorganization": {
+          "actor": "ministry",
+          "blocksReplaced": 1,
+          "fromBlock": 104,
+          "forkPoint": 103
+        }
+      }
+    },
+    {
+      "name": "network partition with conflicting transactions",
+      "steps": [
+        {
+          "seconds": 52.7,
+          "text": "Partition {University, Ministry} | {Verifier} around block 107"
+        },
+        {
+          "seconds": 64.9,
+          "text": "Partitioned. Conflicting transactions: majority 0x53b7dccaa3c4, minority 0xe7353f74fa8e",
+          "nodes": [
+            {
+              "actor": "university",
+              "block": 110,
+              "hash": "0x5dd37ffe92958e22d472df567e739575993e1a0f0ec2dfae5a330524c875b0d0",
+              "peers": 1,
+              "pending": 0
+            },
+            {
+              "actor": "ministry",
+              "block": 110,
+              "hash": "0x5dd37ffe92958e22d472df567e739575993e1a0f0ec2dfae5a330524c875b0d0",
+              "peers": 1,
+              "pending": 0
+            },
+            {
+              "actor": "verifier",
+              "block": 108,
+              "hash": "0xaa381589840af5c36998ec7b4d8806081acaa1cb223ffaa72c7f7056a9aaf1b7",
+              "peers": 0,
+              "pending": 0
+            }
+          ]
+        },
+        {
+          "seconds": 65.2,
+          "text": "Reconnected and synchronized",
+          "nodes": [
+            {
+              "actor": "university",
+              "block": 110,
+              "hash": "0x5dd37ffe92958e22d472df567e739575993e1a0f0ec2dfae5a330524c875b0d0",
+              "peers": 2,
+              "pending": 0
+            },
+            {
+              "actor": "ministry",
+              "block": 110,
+              "hash": "0x5dd37ffe92958e22d472df567e739575993e1a0f0ec2dfae5a330524c875b0d0",
+              "peers": 2,
+              "pending": 0
+            },
+            {
+              "actor": "verifier",
+              "block": 110,
+              "hash": "0x5dd37ffe92958e22d472df567e739575993e1a0f0ec2dfae5a330524c875b0d0",
+              "peers": 2,
+              "pending": 0
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "minorityTransactionMinedDuringPartition": true,
+        "convergenceSeconds": 0.284,
+        "reorganizations": [
+          {
+            "actor": "university",
+            "blocksReplaced": 0,
+            "fromBlock": null,
+            "forkPoint": 107
+          },
+          {
+            "actor": "verifier",
+            "blocksReplaced": 1,
+            "fromBlock": 108,
+            "forkPoint": 107
+          }
+        ],
+        "majorityTransactionKept": true,
+        "minorityTransactionKept": false
+      }
+    },
+    {
+      "name": "Clique signers stopped",
+      "steps": [
+        {
+          "seconds": 65.7,
+          "text": "1 signer of 3 stopped (Ministry)"
+        },
+        {
+          "seconds": 94.4,
+          "text": "2 signers left: blocks continue, 5 s on average over 5 blocks",
+          "nodes": [
+            {
+              "actor": "university",
+              "block": 116,
+              "hash": "0x8becf581ccfddcfa23bbecce89166b361ce04749d8fae158258329d0f50aa181",
+              "peers": 1,
+              "pending": 0
+            },
+            {
+              "actor": "ministry",
+              "state": "stopped"
+            },
+            {
+              "actor": "verifier",
+              "block": 116,
+              "hash": "0x8becf581ccfddcfa23bbecce89166b361ce04749d8fae158258329d0f50aa181",
+              "peers": 1,
+              "pending": 0
+            }
+          ]
+        },
+        {
+          "seconds": 94.9,
+          "text": "2 signers of 3 stopped (Ministry, Verifier)"
+        },
+        {
+          "seconds": 128,
+          "text": "1 signer left: 25 s of observation",
+          "nodes": [
+            {
+              "actor": "university",
+              "block": 117,
+              "hash": "0xb4e111bf2b6657465a32398fbf134d4de3bc1e0204791d28f7bbe1c766808a56",
+              "peers": 0,
+              "pending": 1
+            },
+            {
+              "actor": "ministry",
+              "state": "stopped"
+            },
+            {
+              "actor": "verifier",
+              "state": "stopped"
+            }
+          ]
+        },
+        {
+          "seconds": 153.5,
+          "text": "Signers restarted: the pending transaction is mined",
+          "nodes": [
+            {
+              "actor": "university",
+              "block": 121,
+              "hash": "0x58fcbc44ee8fe81d74e272b75f1586f75c50a14002b33738a2865e075336845b",
+              "peers": 2,
+              "pending": 0
+            },
+            {
+              "actor": "ministry",
+              "block": 121,
+              "hash": "0x58fcbc44ee8fe81d74e272b75f1586f75c50a14002b33738a2865e075336845b",
+              "peers": 2,
+              "pending": 0
+            },
+            {
+              "actor": "verifier",
+              "block": 121,
+              "hash": "0x58fcbc44ee8fe81d74e272b75f1586f75c50a14002b33738a2865e075336845b",
+              "peers": 2,
+              "pending": 0
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "blockTimeWithTwoSigners": 5,
+        "blocksWithOneSignerIn25s": 0,
+        "transactionMinedWithOneSigner": false,
+        "recoverySeconds": 25.399
+      }
+    }
+  ],
+  "samples": [
+    {
+      "seconds": 1.169,
+      "heights": [
+        97,
+        97,
+        null
+      ]
+    },
+    {
+      "seconds": 2.171,
+      "heights": [
+        97,
+        97,
+        null
+      ]
+    },
+    {
+      "seconds": 3.2,
+      "heights": [
+        97,
+        97,
+        null
+      ]
+    },
+    {
+      "seconds": 4.214,
+      "heights": [
+        97,
+        97,
+        null
+      ]
+    },
+    {
+      "seconds": 5.221,
+      "heights": [
+        98,
+        98,
+        null
+      ]
+    },
+    {
+      "seconds": 6.231,
+      "heights": [
+        98,
+        98,
+        null
+      ]
+    },
+    {
+      "seconds": 7.241,
+      "heights": [
+        98,
+        98,
+        null
+      ]
+    },
+    {
+      "seconds": 8.256,
+      "heights": [
+        98,
+        98,
+        null
+      ]
+    },
+    {
+      "seconds": 9.256,
+      "heights": [
+        98,
+        98,
+        null
+      ]
+    },
+    {
+      "seconds": 10.256,
+      "heights": [
+        99,
+        99,
+        null
+      ]
+    },
+    {
+      "seconds": 11.257,
+      "heights": [
+        99,
+        99,
+        null
+      ]
+    },
+    {
+      "seconds": 12.27,
+      "heights": [
+        99,
+        99,
+        null
+      ]
+    },
+    {
+      "seconds": 13.273,
+      "heights": [
+        99,
+        99,
+        null
+      ]
+    },
+    {
+      "seconds": 14.274,
+      "heights": [
+        99,
+        99,
+        null
+      ]
+    },
+    {
+      "seconds": 15.28,
+      "heights": [
+        100,
+        100,
+        null
+      ]
+    },
+    {
+      "seconds": 16.287,
+      "heights": [
+        100,
+        100,
+        null
+      ]
+    },
+    {
+      "seconds": 17.287,
+      "heights": [
+        100,
+        100,
+        null
+      ]
+    },
+    {
+      "seconds": 18.301,
+      "heights": [
+        100,
+        100,
+        null
+      ]
+    },
+    {
+      "seconds": 19.313,
+      "heights": [
+        100,
+        100,
+        null
+      ]
+    },
+    {
+      "seconds": 20.316,
+      "heights": [
+        101,
+        101,
+        97
+      ]
+    },
+    {
+      "seconds": 21.322,
+      "heights": [
+        101,
+        101,
+        98
+      ]
+    },
+    {
+      "seconds": 22.328,
+      "heights": [
+        101,
+        101,
+        98
+      ]
+    },
+    {
+      "seconds": 23.33,
+      "heights": [
+        101,
+        101,
+        98
+      ]
+    },
+    {
+      "seconds": 24.337,
+      "heights": [
+        102,
+        102,
+        98
+      ]
+    },
+    {
+      "seconds": 25.337,
+      "heights": [
+        102,
+        102,
+        98
+      ]
+    },
+    {
+      "seconds": 26.346,
+      "heights": [
+        102,
+        102,
+        98
+      ]
+    },
+    {
+      "seconds": 27.361,
+      "heights": [
+        102,
+        102,
+        98
+      ]
+    },
+    {
+      "seconds": 28.362,
+      "heights": [
+        102,
+        102,
+        98
+      ]
+    },
+    {
+      "seconds": 29.362,
+      "heights": [
+        103,
+        103,
+        98
+      ]
+    },
+    {
+      "seconds": 30.37,
+      "heights": [
+        103,
+        103,
+        103
+      ]
+    },
+    {
+      "seconds": 31.37,
+      "heights": [
+        103,
+        103,
+        103
+      ]
+    },
+    {
+      "seconds": 32.37,
+      "heights": [
+        103,
+        103,
+        103
+      ]
+    },
+    {
+      "seconds": 33.37,
+      "heights": [
+        103,
+        103,
+        103
+      ]
+    },
+    {
+      "seconds": 34.37,
+      "heights": [
+        104,
+        103,
+        104
+      ]
+    },
+    {
+      "seconds": 35.382,
+      "heights": [
+        104,
+        104,
+        104
+      ]
+    },
+    {
+      "seconds": 36.386,
+      "heights": [
+        104,
+        104,
+        104
+      ]
+    },
+    {
+      "seconds": 37.391,
+      "heights": [
+        104,
+        104,
+        104
+      ]
+    },
+    {
+      "seconds": 38.394,
+      "heights": [
+        104,
+        104,
+        104
+      ]
+    },
+    {
+      "seconds": 39.411,
+      "heights": [
+        104,
+        104,
+        104
+      ]
+    },
+    {
+      "seconds": 40.417,
+      "heights": [
+        105,
+        104,
+        105
+      ]
+    },
+    {
+      "seconds": 41.42,
+      "heights": [
+        105,
+        104,
+        105
+      ]
+    },
+    {
+      "seconds": 42.433,
+      "heights": [
+        105,
+        104,
+        105
+      ]
+    },
+    {
+      "seconds": 43.446,
+      "heights": [
+        105,
+        104,
+        105
+      ]
+    },
+    {
+      "seconds": 44.456,
+      "heights": [
+        106,
+        104,
+        106
+      ]
+    },
+    {
+      "seconds": 45.467,
+      "heights": [
+        106,
+        104,
+        106
+      ]
+    },
+    {
+      "seconds": 46.473,
+      "heights": [
+        106,
+        104,
+        106
+      ]
+    },
+    {
+      "seconds": 47.476,
+      "heights": [
+        106,
+        104,
+        106
+      ]
+    },
+    {
+      "seconds": 48.484,
+      "heights": [
+        106,
+        104,
+        106
+      ]
+    },
+    {
+      "seconds": 49.49,
+      "heights": [
+        106,
+        104,
+        106
+      ]
+    },
+    {
+      "seconds": 50.496,
+      "heights": [
+        107,
+        104,
+        107
+      ]
+    },
+    {
+      "seconds": 51.497,
+      "heights": [
+        107,
+        107,
+        107
+      ]
+    },
+    {
+      "seconds": 52.503,
+      "heights": [
+        107,
+        107,
+        107
+      ]
+    },
+    {
+      "seconds": 53.514,
+      "heights": [
+        107,
+        107,
+        107
+      ]
+    },
+    {
+      "seconds": 54.516,
+      "heights": [
+        108,
+        108,
+        107
+      ]
+    },
+    {
+      "seconds": 55.516,
+      "heights": [
+        108,
+        108,
+        108
+      ]
+    },
+    {
+      "seconds": 56.516,
+      "heights": [
+        108,
+        108,
+        108
+      ]
+    },
+    {
+      "seconds": 57.524,
+      "heights": [
+        108,
+        108,
+        108
+      ]
+    },
+    {
+      "seconds": 58.531,
+      "heights": [
+        108,
+        108,
+        108
+      ]
+    },
+    {
+      "seconds": 59.533,
+      "heights": [
+        109,
+        109,
+        108
+      ]
+    },
+    {
+      "seconds": 60.533,
+      "heights": [
+        109,
+        109,
+        108
+      ]
+    },
+    {
+      "seconds": 61.537,
+      "heights": [
+        109,
+        109,
+        108
+      ]
+    },
+    {
+      "seconds": 62.539,
+      "heights": [
+        109,
+        109,
+        108
+      ]
+    },
+    {
+      "seconds": 63.539,
+      "heights": [
+        109,
+        109,
+        108
+      ]
+    },
+    {
+      "seconds": 64.552,
+      "heights": [
+        109,
+        109,
+        108
+      ]
+    },
+    {
+      "seconds": 65.554,
+      "heights": [
+        110,
+        null,
+        110
+      ]
+    },
+    {
+      "seconds": 66.555,
+      "heights": [
+        110,
+        null,
+        110
+      ]
+    },
+    {
+      "seconds": 67.556,
+      "heights": [
+        110,
+        null,
+        110
+      ]
+    },
+    {
+      "seconds": 68.565,
+      "heights": [
+        110,
+        null,
+        110
+      ]
+    },
+    {
+      "seconds": 69.571,
+      "heights": [
+        110,
+        null,
+        110
+      ]
+    },
+    {
+      "seconds": 70.579,
+      "heights": [
+        111,
+        null,
+        111
+      ]
+    },
+    {
+      "seconds": 71.581,
+      "heights": [
+        111,
+        null,
+        111
+      ]
+    },
+    {
+      "seconds": 72.595,
+      "heights": [
+        111,
+        null,
+        111
+      ]
+    },
+    {
+      "seconds": 73.597,
+      "heights": [
+        111,
+        null,
+        111
+      ]
+    },
+    {
+      "seconds": 74.598,
+      "heights": [
+        111,
+        null,
+        111
+      ]
+    },
+    {
+      "seconds": 75.605,
+      "heights": [
+        112,
+        null,
+        112
+      ]
+    },
+    {
+      "seconds": 76.621,
+      "heights": [
+        112,
+        null,
+        112
+      ]
+    },
+    {
+      "seconds": 77.635,
+      "heights": [
+        112,
+        null,
+        112
+      ]
+    },
+    {
+      "seconds": 78.638,
+      "heights": [
+        112,
+        null,
+        112
+      ]
+    },
+    {
+      "seconds": 79.639,
+      "heights": [
+        113,
+        null,
+        113
+      ]
+    },
+    {
+      "seconds": 80.646,
+      "heights": [
+        113,
+        null,
+        113
+      ]
+    },
+    {
+      "seconds": 81.647,
+      "heights": [
+        113,
+        null,
+        113
+      ]
+    },
+    {
+      "seconds": 82.661,
+      "heights": [
+        113,
+        null,
+        113
+      ]
+    },
+    {
+      "seconds": 83.676,
+      "heights": [
+        113,
+        null,
+        113
+      ]
+    },
+    {
+      "seconds": 84.677,
+      "heights": [
+        114,
+        null,
+        114
+      ]
+    },
+    {
+      "seconds": 85.679,
+      "heights": [
+        114,
+        null,
+        114
+      ]
+    },
+    {
+      "seconds": 86.687,
+      "heights": [
+        114,
+        null,
+        114
+      ]
+    },
+    {
+      "seconds": 87.687,
+      "heights": [
+        114,
+        null,
+        114
+      ]
+    },
+    {
+      "seconds": 88.688,
+      "heights": [
+        114,
+        null,
+        114
+      ]
+    },
+    {
+      "seconds": 89.695,
+      "heights": [
+        115,
+        null,
+        115
+      ]
+    },
+    {
+      "seconds": 90.701,
+      "heights": [
+        115,
+        null,
+        115
+      ]
+    },
+    {
+      "seconds": 91.702,
+      "heights": [
+        115,
+        null,
+        115
+      ]
+    },
+    {
+      "seconds": 92.703,
+      "heights": [
+        115,
+        null,
+        115
+      ]
+    },
+    {
+      "seconds": 93.716,
+      "heights": [
+        115,
+        null,
+        115
+      ]
+    },
+    {
+      "seconds": 94.723,
+      "heights": [
+        116,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 95.723,
+      "heights": [
+        116,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 96.727,
+      "heights": [
+        116,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 97.727,
+      "heights": [
+        116,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 98.742,
+      "heights": [
+        116,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 99.757,
+      "heights": [
+        116,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 100.76,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 101.768,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 102.768,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 103.783,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 104.797,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 105.798,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 106.807,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 107.81,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 108.811,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 109.814,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 110.824,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 111.824,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 112.826,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 113.839,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 114.838,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 115.841,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 116.845,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 117.849,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 118.858,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 119.865,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 120.872,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 121.881,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 122.891,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 123.906,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 124.921,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 125.923,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 126.931,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 127.938,
+      "heights": [
+        117,
+        null,
+        null
+      ]
+    },
+    {
+      "seconds": 128.947,
+      "heights": [
+        117,
+        110,
+        116
+      ]
+    },
+    {
+      "seconds": 129.954,
+      "heights": [
+        117,
+        110,
+        116
+      ]
+    },
+    {
+      "seconds": 130.967,
+      "heights": [
+        117,
+        110,
+        116
+      ]
+    },
+    {
+      "seconds": 131.981,
+      "heights": [
+        117,
+        110,
+        116
+      ]
+    },
+    {
+      "seconds": 132.988,
+      "heights": [
+        117,
+        110,
+        116
+      ]
+    },
+    {
+      "seconds": 134.003,
+      "heights": [
+        117,
+        110,
+        116
+      ]
+    },
+    {
+      "seconds": 135.006,
+      "heights": [
+        117,
+        110,
+        116
+      ]
+    },
+    {
+      "seconds": 136.021,
+      "heights": [
+        117,
+        110,
+        116
+      ]
+    },
+    {
+      "seconds": 137.023,
+      "heights": [
+        117,
+        110,
+        116
+      ]
+    },
+    {
+      "seconds": 138.027,
+      "heights": [
+        117,
+        110,
+        116
+      ]
+    },
+    {
+      "seconds": 139.031,
+      "heights": [
+        118,
+        118,
+        118
+      ]
+    },
+    {
+      "seconds": 140.037,
+      "heights": [
+        118,
+        118,
+        118
+      ]
+    },
+    {
+      "seconds": 141.043,
+      "heights": [
+        118,
+        118,
+        118
+      ]
+    },
+    {
+      "seconds": 142.057,
+      "heights": [
+        118,
+        118,
+        118
+      ]
+    },
+    {
+      "seconds": 143.069,
+      "heights": [
+        118,
+        118,
+        118
+      ]
+    },
+    {
+      "seconds": 144.07,
+      "heights": [
+        119,
+        119,
+        119
+      ]
+    },
+    {
+      "seconds": 145.071,
+      "heights": [
+        119,
+        119,
+        119
+      ]
+    },
+    {
+      "seconds": 146.079,
+      "heights": [
+        119,
+        119,
+        119
+      ]
+    },
+    {
+      "seconds": 147.083,
+      "heights": [
+        119,
+        119,
+        119
+      ]
+    },
+    {
+      "seconds": 148.095,
+      "heights": [
+        119,
+        119,
+        119
+      ]
+    },
+    {
+      "seconds": 149.103,
+      "heights": [
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "seconds": 150.109,
+      "heights": [
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "seconds": 151.119,
+      "heights": [
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "seconds": 152.126,
+      "heights": [
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "seconds": 153.132,
+      "heights": [
+        120,
+        120,
+        120
+      ]
+    }
+  ]
+}
