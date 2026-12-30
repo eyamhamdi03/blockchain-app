@@ -1,0 +1,13 @@
+{
+  "batchId": "INSAT-GL-2026",
+  "diplomaHash": "0x52c61a50403cbffb2c912628228f39f2c0ee4ba19249ccb59969be8bd61ba47b",
+  "proof": [
+    "0x5d8075dda14272ff9edd9c6221a5d4144b3af119916448dd606ef872efacf681",
+    "0xed4361879edc42915ee5304efd5c4961858e1a8a1cf6fb3b255527c78d94e453",
+    "0x13acd911fb7479cb366aedbbec9a511ef6cd799f2e36666a54a076932d4e12b8",
+    "0xf30c60ddc54d05c427c3a4c2e7eb60efcadb949df1026bdaa7ea558a378420a0"
+  ],
+  "merkleRoot": "0xf6fed8c2fd78fd76e08d807440c862fb74c0ad7a00696af2602d20784caba7a8",
+  "contractAddress": null,
+  "chainId": null
+}
