@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Issue diplomas</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="dist/issue.js"></script>
+</head>
+<body>
+  <nav><a href="./">Verify</a> <strong>Issue / revoke</strong></nav>
+  <h1>Issue diplomas (University)</h1>
+
+  <form id="account-form"><section>
+    <h2>1. University account</h2>
+    <label>Network <select id="network"></select></label>
+    <label>Keystore file (test account) <input id="keystore" type="file" required></label>
+    <label>Password <input id="password" type="password" autocomplete="off"></label>
+    <p class="hint">The key is decrypted in this page and never sent to the node. Unlocking can take a while.</p>
+    <button>Unlock</button> <span id="account"></span>
+  </section></form>
+
+  <form id="issue-form"><section>
+    <h2>2. Issue</h2>
+    <label>Diplomas (PDF) <input id="pdfs" type="file" accept=".pdf,application/pdf" multiple required></label>
+    <label class="inline"><input type="radio" name="mode" value="batch" checked> Whole class (one transaction)</label>
+    <label class="inline"><input type="radio" name="mode" value="single"> One by one</label>
+    <label id="batch-row">Batch ID <input id="batch-id" pattern="[A-Za-z0-9_\-]+" placeholder="INSAT-GL-2026" required></label>
+    <button>Issue</button>
+    <div id="proofs"></div>
+  </section></form>
+
+  <form id="revoke-form"><section>
+    <h2>3. Revoke one diploma</h2>
+    <label>Diploma (PDF) <input id="revoke-pdf" type="file" accept=".pdf,application/pdf" required></label>
+    <label>Reason (public on the blockchain, so never personal)
+      <select id="reason">
+        <option>Administrative error</option>
+        <option>Diploma replaced</option>
+        <option>Academic decision</option>
+      </select></label>
+    <button>Revoke</button>
+  </section></form>
+
+  <section><h2>Activity</h2><p id="log" role="log"></p></section>
+</body>
+</html>
