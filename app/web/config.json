@@ -2,17 +2,17 @@
   "networks": [
     {
       "name": "PoA (Clique)",
-      "chainId": null,
+      "chainId": 43,
       "contractAddress": null,
-      "universityRpc": "http://127.0.0.1:8545",
-      "verifierRpc": "http://127.0.0.1:8547"
+      "universityRpc": "http://127.0.0.1:8142",
+      "verifierRpc": "http://127.0.0.1:8144"
     },
     {
       "name": "PoW",
-      "chainId": null,
+      "chainId": 42,
       "contractAddress": null,
-      "universityRpc": "http://127.0.0.1:9545",
-      "verifierRpc": "http://127.0.0.1:9547"
+      "universityRpc": "http://127.0.0.1:8042",
+      "verifierRpc": "http://127.0.0.1:8044"
     }
   ]
 }
