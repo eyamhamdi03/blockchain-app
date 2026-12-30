@@ -1,0 +1,13 @@
+{
+  "name": "diploma-network",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node network.js setup",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ethers": "^6.18.0"
+  }
+}
