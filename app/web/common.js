@@ -14,3 +14,21 @@ export async function loadNetworks(rpcField) {
     return { ...network, rpcUrl: network[rpcField] };
   };
 }
+
+// Show the chosen file names inside each drop zone
+export function setUpDropZones() {
+  for (const zone of document.querySelectorAll(".drop")) {
+    const input = zone.querySelector("input");
+    const label = zone.querySelector(".file-name");
+    const prompt = label.textContent;
+    const update = () => {
+      const { files } = input;
+      label.textContent = files.length > 1 ? `${files.length} files selected` : files[0]?.name ?? prompt;
+      zone.classList.toggle("filled", files.length > 0);
+    };
+    input.addEventListener("change", update);
+    input.addEventListener("dragenter", () => zone.classList.add("over"));
+    for (const type of ["dragleave", "drop"]) input.addEventListener(type, () => zone.classList.remove("over"));
+    update(); // the browser may restore files after a reload
+  }
+}

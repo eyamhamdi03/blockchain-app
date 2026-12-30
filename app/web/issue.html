@@ -7,41 +7,79 @@
   <link rel="stylesheet" href="style.css">
   <script type="module" src="dist/issue.js"></script>
 </head>
-<body>
-  <nav><a href="./">Verify</a> <strong>Issue / revoke</strong></nav>
-  <h1>Issue diplomas (University)</h1>
+<body class="issue-page">
+  <header>
+    <strong>Diploma registry</strong>
+    <nav><a href="./">Verify</a> <a href="issue.html" aria-current="page">Issue / revoke</a></nav>
+  </header>
+  <div class="cover">
+    <h1>Issue and revoke diplomas</h1>
+    <p>For the University. Unlock the account first, then issue or revoke.</p>
+  </div>
+  <main>
+    <div class="steps">
+      <form id="account-form">
+        <h2>University account</h2>
+        <label class="field">Network <select id="network"></select></label>
+        <div class="field">
+          <label for="keystore">Keystore file <small>Test accounts only</small></label>
+          <div class="drop small">
+            <input id="keystore" type="file" required>
+            <span class="file-name">Choose the keystore file or drop it here</span>
+          </div>
+        </div>
+        <label class="field">Password <input id="password" type="password" autocomplete="off"></label>
+        <p class="hint">The key is decrypted in this page and never sent to the node. Unlocking can take a while.</p>
+        <button>Unlock account</button>
+        <p class="message" role="status"></p>
+        <p id="account"></p>
+      </form>
 
-  <form id="account-form"><section>
-    <h2>1. University account</h2>
-    <label>Network <select id="network"></select></label>
-    <label>Keystore file (test account) <input id="keystore" type="file" required></label>
-    <label>Password <input id="password" type="password" autocomplete="off"></label>
-    <p class="hint">The key is decrypted in this page and never sent to the node. Unlocking can take a while.</p>
-    <button>Unlock</button> <span id="account"></span>
-  </section></form>
+      <form id="issue-form">
+        <h2>Issue diplomas</h2>
+        <div class="field">
+          <label for="pdfs">Diplomas</label>
+          <div class="drop">
+            <input id="pdfs" type="file" accept=".pdf,application/pdf" multiple required>
+            <span class="file-name">Choose one or more PDFs or drop them here</span>
+          </div>
+        </div>
+        <fieldset>
+          <legend>How to record them</legend>
+          <label><input type="radio" name="mode" value="batch" checked> <span>Whole class <small>One transaction, with a proof file for each diploma</small></span></label>
+          <label><input type="radio" name="mode" value="single"> <span>One by one <small>One transaction per diploma, no proof files</small></span></label>
+        </fieldset>
+        <label id="batch-row" class="field">Batch ID <input id="batch-id" pattern="[A-Za-z0-9_\-]+" title="Letters, digits, hyphens and underscores" placeholder="INSAT-GL-2026" required></label>
+        <button>Issue diplomas</button>
+        <p class="message" role="status"></p>
+        <div id="proofs"></div>
+      </form>
 
-  <form id="issue-form"><section>
-    <h2>2. Issue</h2>
-    <label>Diplomas (PDF) <input id="pdfs" type="file" accept=".pdf,application/pdf" multiple required></label>
-    <label class="inline"><input type="radio" name="mode" value="batch" checked> Whole class (one transaction)</label>
-    <label class="inline"><input type="radio" name="mode" value="single"> One by one</label>
-    <label id="batch-row">Batch ID <input id="batch-id" pattern="[A-Za-z0-9_\-]+" placeholder="INSAT-GL-2026" required></label>
-    <button>Issue</button>
-    <div id="proofs"></div>
-  </section></form>
+      <form id="revoke-form">
+        <h2>Revoke one diploma</h2>
+        <div class="field">
+          <label for="revoke-pdf">Diploma</label>
+          <div class="drop small">
+            <input id="revoke-pdf" type="file" accept=".pdf,application/pdf" required>
+            <span class="file-name">Choose a PDF or drop it here</span>
+          </div>
+        </div>
+        <label class="field">Reason <small>Public on the blockchain, so never personal</small>
+          <select id="reason">
+            <option>Administrative error</option>
+            <option>Diploma replaced</option>
+            <option>Academic decision</option>
+          </select></label>
+        <button class="danger">Revoke diploma</button>
+        <p class="message" role="status"></p>
+      </form>
+    </div>
 
-  <form id="revoke-form"><section>
-    <h2>3. Revoke one diploma</h2>
-    <label>Diploma (PDF) <input id="revoke-pdf" type="file" accept=".pdf,application/pdf" required></label>
-    <label>Reason (public on the blockchain, so never personal)
-      <select id="reason">
-        <option>Administrative error</option>
-        <option>Diploma replaced</option>
-        <option>Academic decision</option>
-      </select></label>
-    <button>Revoke</button>
-  </section></form>
-
-  <section><h2>Activity</h2><p id="log" role="log"></p></section>
+    <aside>
+      <h2>Activity</h2>
+      <div id="log" role="log"></div>
+      <p class="hint" id="log-empty">Transactions will appear here.</p>
+    </aside>
+  </main>
 </body>
 </html>

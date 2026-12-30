@@ -1,5 +1,5 @@
 import { checkDiploma, connect, readProof } from "../lib/registry.js";
-import { $, hashFile, loadNetworks, messageOf } from "./common.js";
+import { $, hashFile, loadNetworks, messageOf, setUpDropZones } from "./common.js";
 
 const MESSAGES = {
   valid: ["Valid", "This diploma was issued by the University and has not been revoked."],
@@ -14,11 +14,13 @@ function show(status, title, detail, hash) {
   $("hash").textContent = hash ?? "";
   $("hash-line").hidden = !hash;
   $("result").hidden = false;
+  $("result").scrollIntoView({ block: "nearest" });
 }
 
 async function verify(selectedNetwork) {
   let hash;
   $("submit").disabled = true;
+  $("submit").textContent = "Checking…";
   $("result").hidden = true;
   try {
     const network = selectedNetwork();
@@ -35,9 +37,11 @@ async function verify(selectedNetwork) {
     show("error", "Could not check", messageOf(error), hash);
   } finally {
     $("submit").disabled = false;
+    $("submit").textContent = "Verify diploma";
   }
 }
 
+setUpDropZones();
 try {
   const selectedNetwork = await loadNetworks("verifierRpc");
   $("form").addEventListener("submit", (event) => {

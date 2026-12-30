@@ -7,23 +7,45 @@
   <link rel="stylesheet" href="style.css">
   <script type="module" src="dist/verify.js"></script>
 </head>
-<body>
-  <nav><strong>Verify</strong> <a href="issue.html">Issue / revoke</a></nav>
-  <h1>Verify a diploma</h1>
-  <form id="form">
-    <section>
-      <label>Network <select id="network"></select></label>
-      <label>Diploma (PDF) <input id="pdf" type="file" accept=".pdf,application/pdf" required></label>
-      <label>Proof file (JSON), only for diplomas issued as a class
-        <input id="proof" type="file" accept=".json,application/json"></label>
-      <p class="hint">The PDF stays on this computer. Only its fingerprint is compared with the blockchain.</p>
-      <button id="submit">Verify</button>
-    </section>
-  </form>
-  <section id="result" class="result" role="status" hidden>
-    <h2 id="title"></h2>
-    <p id="detail"></p>
-    <p id="hash-line">SHA-256: <code id="hash"></code></p>
-  </section>
+<body class="verify-page">
+  <header>
+    <strong>Diploma registry</strong>
+    <nav><a href="./" aria-current="page">Verify</a> <a href="issue.html">Issue / revoke</a></nav>
+  </header>
+  <main>
+    <div class="cover">
+      <h1>Verify a diploma</h1>
+      <p>Check that a diploma is genuine and has not been revoked.</p>
+      <img src="diploma.svg" alt="" width="520" height="380">
+    </div>
+    <div class="work">
+      <form id="form">
+        <label class="field">Network <select id="network"></select></label>
+        <div class="field">
+          <label for="pdf">Diploma</label>
+          <div class="drop">
+            <input id="pdf" type="file" accept=".pdf,application/pdf" required>
+            <span class="file-name">Choose a PDF or drop it here</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="proof">Proof file <small>Only for diplomas issued as a class</small></label>
+          <div class="drop small">
+            <input id="proof" type="file" accept=".json,application/json">
+            <span class="file-name">Choose a JSON file or drop it here</span>
+          </div>
+        </div>
+        <button id="submit">Verify diploma</button>
+        <p class="hint">The PDF stays on this computer. Only its fingerprint is compared with the blockchain.</p>
+      </form>
+      <div role="status">
+        <section id="result" class="result" hidden>
+          <h2 id="title"></h2>
+          <p id="detail"></p>
+          <p id="hash-line">SHA-256 fingerprint <code id="hash"></code></p>
+        </section>
+      </div>
+    </div>
+  </main>
 </body>
 </html>

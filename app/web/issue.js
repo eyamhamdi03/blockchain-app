@@ -1,10 +1,18 @@
 import { Wallet } from "ethers";
 import { buildTree, createProof } from "../lib/merkle.js";
 import { batchKey, connect } from "../lib/registry.js";
-import { $, hashFile, loadNetworks, messageOf } from "./common.js";
+import { $, hashFile, loadNetworks, messageOf, setUpDropZones } from "./common.js";
 
 let session = null; // { registry, network }
-const log = (text) => { $("log").textContent += text + "\n"; };
+
+function log(text, kind = "") {
+  const entry = document.createElement("p");
+  const time = document.createElement("time");
+  time.textContent = new Date().toLocaleTimeString();
+  entry.className = kind;
+  entry.append(time, text);
+  $("log").append(entry);
+}
 
 function requireSession() {
   if (!session) throw new Error("Unlock the University account first");
@@ -14,12 +22,18 @@ function requireSession() {
 function onSubmit(formId, action) {
   $(formId).addEventListener("submit", async (event) => {
     event.preventDefault();
+    const message = $(formId).querySelector(".message");
+    message.className = "message";
+    message.textContent = "Working…";
     const buttons = document.querySelectorAll("button");
     buttons.forEach((b) => { b.disabled = true; });
     try {
       await action();
+      message.textContent = formId === "account-form" ? "" : "Done. Details are in the activity list.";
     } catch (error) {
-      log(`ERROR: ${messageOf(error)}`);
+      message.className = "message error";
+      message.textContent = messageOf(error);
+      log(`Error: ${messageOf(error)}`, "error");
     } finally {
       buttons.forEach((b) => { b.disabled = false; });
     }
@@ -28,7 +42,7 @@ function onSubmit(formId, action) {
 
 async function send(label, transaction) {
   const tx = await transaction;
-  log(`${label}: sent ${tx.hash}, waiting for a block...`);
+  log(`${label}: sent ${tx.hash}, waiting for a block…`);
   const receipt = await tx.wait();
   log(`${label}: confirmed in block ${receipt.blockNumber}, gas used ${receipt.gasUsed}`);
 }
@@ -86,6 +100,7 @@ async function revoke() {
   await send(`Revoke ${file.name}`, registry.revoke(await hashFile(file), $("reason").value));
 }
 
+setUpDropZones();
 try {
   const selectedNetwork = await loadNetworks("universityRpc");
   onSubmit("account-form", () => unlock(selectedNetwork()));
@@ -100,5 +115,5 @@ try {
     });
   }
 } catch (error) {
-  log(`ERROR: ${messageOf(error)}`);
+  log(`Error: ${messageOf(error)}`, "error");
 }
