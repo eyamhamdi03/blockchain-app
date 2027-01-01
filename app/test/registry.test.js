@@ -1,5 +1,4 @@
-// Runs the real CertificateRegistry on a temporary geth --dev chain.
-// Set GETH to use a binary that is not on the PATH, e.g. the one installed by `node network.js setup`.
+// Runs the real CertificateRegistry on a temporary geth --dev chain
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
