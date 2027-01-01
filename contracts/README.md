@@ -13,6 +13,7 @@ Tested with Node.js 22.24, Hardhat 3.25 and solc 0.8.28. Library versions are fi
 | `npm ci` | Install the dependencies |
 | `npm run compile` | Compile the contract into `artifacts/` |
 | `npm test` | Run the unit tests on Hardhat's simulated network (no Geth needed) |
+| `npm run gas` | Measure the gas cost of issuing diplomas (see below) |
 
 ## Roles
 
@@ -53,3 +54,24 @@ use `PUSH0` and fail to deploy.
 
 The test accounts are Hardhat's first three default accounts, the same ones as in
 [network/README.md](../network/README.md): deployer, university, unauthorized.
+
+## Gas measurements
+
+[scripts/measure-gas.js](scripts/measure-gas.js) issues 1, 10, 50 and 100 diplomas on Hardhat's
+simulated London chain, once with one `issue` per diploma and once as one `issueBatch` with the
+class Merkle root (`StandardMerkleTree`, leaf type `bytes32`, as in `app/lib/merkle.js`). Every
+scenario uses a newly deployed contract, and every value is the `gasUsed` of a real receipt. It also
+measures the deployment and `revoke`. `verify` and `verifyBatch` are views: they are measured with
+`estimateGas`, which includes the 21 000 base cost of a transaction. A verifier's `eth_call` is free.
+
+To reproduce, in `contracts/`:
+
+```sh
+npm ci
+npm run gas        # writes results/contract/gas.json and gas-table.md
+python plot.py     # writes results/contract/gas.png, needs matplotlib
+```
+
+`gas.json` records the conditions: Hardhat and solc versions, optimizer runs, evmVersion,
+hardfork and date. The values were not measured on the Geth networks. Gas depends on the EVM
+rules, London on both, and not on the consensus, so they should be the same there.
