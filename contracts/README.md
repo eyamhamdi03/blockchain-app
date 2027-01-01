@@ -43,7 +43,9 @@ With three Clique signers, two blocks rule out a reorganization (report, section
 such guarantee, so the script waits longer.
 
 Accounts come from Hardhat's public test mnemonic: account 0 deploys and becomes ADMIN, account 1
-(the University, `0x7099…79C8`) receives `ISSUER_ROLE`.
+(the University, `0x70997970C51812dc3A010C7d01b50e0d17dc79C8`) receives `ISSUER_ROLE`.
+The URLs, chainIds and mnemonic repeat `network/config.js`, the reference for the networks: change
+both together.
 
 `deploy.js`:
 
@@ -60,8 +62,9 @@ still right after a redeployment, provided the deployment is the deployer's firs
 **`node network.js reset` deletes the chain, and the contract with it.** Deploy again afterwards,
 then issue the classes again: the diplomas recorded before are gone.
 
-`check-e2e.js` writes through the University node and reads every status from the Verifier node
-(8044 or 8144) with the app's own code in `app/lib`:
+`check-e2e.js` sends its transactions, and checks which steps are already done, through the
+University node. It checks every result from the Verifier node (8044 or 8144) with the app's own
+code in `app/lib`:
 
 1. an account without `ISSUER_ROLE` cannot issue;
 2. the class `INSAT-GL-2026` (`app/data/batches/`) is issued and `diploma-01` is valid;
