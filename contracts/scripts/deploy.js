@@ -1,24 +1,23 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { network } from "hardhat";
+import { readAppNetwork } from "./app-config.js";
 
-const UNIVERSITY = "0x70997970C51812dc3A010C7d01b50e0d17dc79C8";
 // Two blocks rule out a reorg with three Clique signers (report, 4.3). PoW has no such bound.
 const CONFIRMATIONS = { poa: 2, pow: 6 };
-const APP_CONFIG = new URL("../../app/web/config.json", import.meta.url);
 
 const { ethers, networkName, networkConfig } = await network.create();
 if (!(networkName in CONFIRMATIONS)) {
   throw new Error(`Use --network pow or --network poa (got "${networkName}")`);
 }
 
-const chainId = Number((await ethers.provider.getNetwork()).chainId);
+const { chainId, appNetwork, save } = await readAppNetwork(ethers.provider);
 if (chainId !== networkConfig.chainId) throw new Error(`Node is on chain ${chainId}, expected ${networkConfig.chainId}`);
-const [deployer] = await ethers.getSigners();
+const [deployer, university] = await ethers.getSigners();
 const balance = await ethers.provider.getBalance(deployer.address);
 if (balance === 0n) throw new Error(`Deployer ${deployer.address} has no ether on this network`);
 
 console.log(`Deploying CertificateRegistry on ${networkName} (chain ${chainId}) from ${deployer.address}`);
-const registry = await ethers.deployContract("CertificateRegistry", [UNIVERSITY]);
+const registry = await ethers.deployContract("CertificateRegistry", [university.address]);
 const tx = registry.deploymentTransaction();
 console.log(`Transaction ${tx.hash}, waiting for ${CONFIRMATIONS[networkName]} confirmations…`);
 const receipt = await tx.wait(CONFIRMATIONS[networkName]);
@@ -26,7 +25,7 @@ const address = await registry.getAddress();
 
 const roles = {
   deployerIsAdmin: await registry.hasRole(await registry.DEFAULT_ADMIN_ROLE(), deployer.address),
-  universityIsIssuer: await registry.hasRole(await registry.ISSUER_ROLE(), UNIVERSITY),
+  universityIsIssuer: await registry.hasRole(await registry.ISSUER_ROLE(), university.address),
   deployerIsIssuer: await registry.hasRole(await registry.ISSUER_ROLE(), deployer.address),
 };
 if (!roles.deployerIsAdmin || !roles.universityIsIssuer || roles.deployerIsIssuer) {
@@ -43,19 +42,14 @@ const deployment = {
   blockHash: receipt.blockHash,
   deployedAt: new Date(block.timestamp * 1000).toISOString(),
   deployer: deployer.address,
-  university: UNIVERSITY,
+  university: university.address,
   gasUsed: receipt.gasUsed.toString(),
 };
 await mkdir(new URL("../deployments/", import.meta.url), { recursive: true });
 await writeFile(new URL(`../deployments/${networkName}.json`, import.meta.url), JSON.stringify(deployment, null, 2) + "\n");
 
-const text = await readFile(APP_CONFIG, "utf8");
-const config = JSON.parse(text);
-const entry = config.networks.find((n) => n.chainId === chainId);
-if (!entry) throw new Error(`No network with chainId ${chainId} in app/web/config.json`);
-entry.contractAddress = address;
-const eol = text.includes("\r\n") ? "\r\n" : "\n";
-await writeFile(APP_CONFIG, (JSON.stringify(config, null, 2) + "\n").replace(/\n/g, eol));
+appNetwork.contractAddress = address;
+await save();
 
 console.log(`Deployed at ${address}, block ${receipt.blockNumber}, gas ${receipt.gasUsed}`);
 console.log("Roles checked: deployer is ADMIN, university is ISSUER, deployer is not ISSUER");
