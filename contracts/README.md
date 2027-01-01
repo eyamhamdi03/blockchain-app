@@ -59,17 +59,19 @@ The test accounts are Hardhat's first three default accounts, the same ones as i
 
 [scripts/measure-gas.js](scripts/measure-gas.js) issues 1, 10, 50 and 100 diplomas on Hardhat's
 simulated London chain, once with one `issue` per diploma and once as one `issueBatch` with the
-class Merkle root (`StandardMerkleTree`, leaf type `bytes32`, as in `app/lib/merkle.js`). Every
-scenario uses a newly deployed contract, and every value is the `gasUsed` of a real receipt. It also
-measures the deployment and `revoke`. `verify` and `verifyBatch` are views: they are measured with
-`estimateGas`, which includes the 21 000 base cost of a transaction. A verifier's `eth_call` is free.
+class Merkle root (`StandardMerkleTree`, leaf type `bytes32`, as in `app/lib/merkle.js`). It also
+measures the deployment and `revoke`. Every scenario uses a newly deployed contract.
+
+- Issuing, deployment and `revoke`: the `gasUsed` of the transaction receipt.
+- `verify` and `verifyBatch`: views, so they are measured with `estimateGas`, which includes the
+  21,000 base cost of a transaction. A verifier's `eth_call` is free.
 
 To reproduce, in `contracts/`:
 
 ```sh
 npm ci
-npm run gas        # writes results/contract/gas.json and gas-table.md
-python plot.py     # writes results/contract/gas.png, needs matplotlib
+npm run gas        # writes ../results/contract/gas.json and gas-table.md
+python plot.py     # writes ../results/contract/gas.png, needs matplotlib
 ```
 
 `gas.json` records the conditions: Hardhat and solc versions, optimizer runs, evmVersion,
