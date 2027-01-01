@@ -1,0 +1,12 @@
+{
+  "network": "pow",
+  "chainId": 42,
+  "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "transactionHash": "0x23e669a6d63795809ea620c6f31be07b001d7778bef6605b38a43c81e628daeb",
+  "blockNumber": 1,
+  "blockHash": "0x6ec37f3e91d46a5889b9d9776136e6d0ccac48e5d00b33053b5e58f7a82fabfb",
+  "deployedAt": "2027-01-01T13:21:10.000Z",
+  "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "university": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "gasUsed": "701333"
+}
