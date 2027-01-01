@@ -6,6 +6,7 @@ class, is recorded on the chain.
 | Folder | Content |
 | --- | --- |
 | [network/](network/README.md) | Three Geth **1.11.6** nodes in PoW and PoA (Clique), measurements, resilience tests |
+| [contracts/](contracts/README.md) | `CertificateRegistry` smart contract and its unit tests |
 | [app/](app/README.md) | Issuing and verification pages, Merkle proofs |
 | [results/](results/) | Measurements, figures and synchronization proofs |
 | [report/](report/) | Report sections |
