@@ -1,5 +1,5 @@
 {
-  "date": "2027-01-01T14:04:30.637Z",
+  "date": "2027-01-01T14:57:30.818Z",
   "network": "PoA (Clique)",
   "chainId": 43,
   "contract": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
@@ -17,7 +17,7 @@
         "gasUsed": 48228,
         "earlierRun": true
       },
-      "verifierBlock": 530
+      "verifierBlock": 1166
     },
     {
       "scenario": 5,
@@ -30,7 +30,7 @@
         "gasUsed": 48898,
         "earlierRun": true
       },
-      "verifierBlock": 530
+      "verifierBlock": 1166
     },
     {
       "scenario": 2,
@@ -38,7 +38,7 @@
       "expected": "unknown",
       "observed": "unknown",
       "transaction": null,
-      "verifierBlock": 530
+      "verifierBlock": 1166
     },
     {
       "scenario": 2,
@@ -46,7 +46,7 @@
       "expected": "unknown",
       "observed": "unknown",
       "transaction": null,
-      "verifierBlock": 530
+      "verifierBlock": 1166
     },
     {
       "scenario": 3,
@@ -59,15 +59,15 @@
         "gasUsed": 50085,
         "earlierRun": true
       },
-      "verifierBlock": 530
+      "verifierBlock": 1166
     },
     {
       "scenario": 3,
-      "description": "the 9 other diplomas of the class",
-      "expected": "valid",
-      "observed": "valid",
+      "description": "the other diplomas of the class",
+      "expected": "9 valid",
+      "observed": "9 valid",
       "transaction": null,
-      "verifierBlock": 530
+      "verifierBlock": 1166
     },
     {
       "scenario": 4,
@@ -75,7 +75,7 @@
       "expected": "AccessControlUnauthorizedAccount",
       "observed": "AccessControlUnauthorizedAccount",
       "transaction": null,
-      "verifierBlock": 530
+      "verifierBlock": 1166
     },
     {
       "scenario": 6,
@@ -83,7 +83,7 @@
       "expected": "unknown",
       "observed": "unknown",
       "transaction": null,
-      "verifierBlock": 530
+      "verifierBlock": 1166
     },
     {
       "scenario": 6,
@@ -91,7 +91,7 @@
       "expected": "unknown",
       "observed": "unknown",
       "transaction": null,
-      "verifierBlock": 530
+      "verifierBlock": 1166
     }
   ]
 }

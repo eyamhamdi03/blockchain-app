@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import { network } from "hardhat";
 import { sha256Hex } from "../../app/lib/hash.js";
 import { buildTree } from "../../app/lib/merkle.js";
@@ -21,7 +22,8 @@ if (!appNetwork.contractAddress) throw new Error(`No contract address for ${netw
 const pdfs = await byName((n) => readFile(new URL(`data/diplomas/${n}.pdf`, APP)));
 const hashes = await byName((n) => sha256Hex(pdfs[n]));
 const proofs = await byName(async (n) => readProof(await readFile(new URL(`data/batches/${BATCH}/proofs/${n}.json`, APP), "utf8"), appNetwork));
-const singleHash = await sha256Hex(await readFile(new URL(`data/single/${SINGLE}.pdf`, APP)));
+const singlePdf = await readFile(new URL(`data/single/${SINGLE}.pdf`, APP));
+const singleHash = await sha256Hex(singlePdf);
 
 const root = buildTree(Object.values(hashes)).root;
 if (names.some((n) => proofs[n].merkleRoot !== root)) throw new Error("The proof files do not match the PDFs");
@@ -33,7 +35,8 @@ console.log(`${appNetwork.name}: contract ${appNetwork.contractAddress}, writes 
 const scenarios = [];
 async function record(scenario, description, expected, observed, transaction = null) {
   if (observed !== expected) throw new Error(`Scenario ${scenario}: expected ${expected}, got ${observed}`);
-  scenarios.push({ scenario, description, expected, observed, transaction, verifierBlock: await verifierNode.getBlockNumber() });
+  const verifierBlock = await verifierNode.getBlockNumber();
+  scenarios.push({ scenario, description, expected, observed, transaction, verifierBlock });
   console.log(`  -> ${observed}`);
 }
 
@@ -43,8 +46,7 @@ async function send(label, transaction) {
   return { hash: receipt.hash, block: receipt.blockNumber, gasUsed: Number(receipt.gasUsed) };
 }
 
-// For a step done by an earlier run: the transaction that did it, from the contract's events.
-async function earlier(filter) {
+async function earlierTransaction(filter) {
   const [event] = await registry.queryFilter(filter, 0);
   if (!event) return null;
   const receipt = await event.getTransactionReceipt();
@@ -61,42 +63,44 @@ async function verifierStatus(hash, proof, expected) {
   return status;
 }
 
+async function sendOnce(done, label, transaction, earlierEvent) {
+  if (!done) return send(label, transaction());
+  console.log("  already done on this chain, skipped");
+  return earlierTransaction(earlierEvent);
+}
+
+const withExtraByte = (bytes) => sha256Hex(Buffer.concat([bytes, Buffer.from("\n")]));
+
 console.log(`Scenario 1: ${SINGLE} issued alone by the University node, verified from the Verifier node`);
-let transaction = null;
-if ((await checkDiploma(registry, singleHash)) === "valid") {
-  console.log("  already issued on this chain, skipped");
-  transaction = await earlier(registry.filters.DiplomaIssued(singleHash));
-} else transaction = await send("issue", registry.issue(singleHash));
-await record(1, `${SINGLE}.pdf issued alone, checked without a proof`, "valid", await verifierStatus(singleHash, null, "valid"), transaction);
+const issued = await sendOnce((await checkDiploma(registry, singleHash)) === "valid",
+  "issue", () => registry.issue(singleHash), registry.filters.DiplomaIssued(singleHash));
+await record(1, `${SINGLE}.pdf issued alone, checked without a proof`, "valid",
+  await verifierStatus(singleHash, null, "valid"), issued);
 
 console.log(`Scenario 5: class ${BATCH} issued as a batch, diploma-01 verified with its Merkle proof`);
-transaction = null;
 const onChain = await registry.batchRoots(batchKey(BATCH));
-if (onChain === ethers.ZeroHash) transaction = await send("issueBatch", registry.issueBatch(batchKey(BATCH), root));
-else if (onChain === root) {
-  console.log("  already issued on this chain, skipped");
-  transaction = await earlier(registry.filters.BatchIssued(batchKey(BATCH)));
-} else throw new Error(`Batch ${BATCH} exists with another root: ${onChain}`);
+if (onChain !== ethers.ZeroHash && onChain !== root) throw new Error(`Batch ${BATCH} exists with another root: ${onChain}`);
+const batchIssued = await sendOnce(onChain === root,
+  "issueBatch", () => registry.issueBatch(batchKey(BATCH), root), registry.filters.BatchIssued(batchKey(BATCH)));
 await record(5, `diploma-01.pdf with its proof, batch root ${root}`, "valid",
-  await verifierStatus(hashes["diploma-01"], proofs["diploma-01"], "valid"), transaction);
+  await verifierStatus(hashes["diploma-01"], proofs["diploma-01"], "valid"), batchIssued);
 
 console.log("Scenario 2: modified PDF");
-const modified = await sha256Hex(Buffer.concat([pdfs["diploma-01"], Buffer.from("\n")]));
 await record(2, "diploma-01.pdf plus one byte, with the proof of diploma-01", "unknown",
-  await verifierStatus(modified, proofs["diploma-01"], "unknown"));
+  await verifierStatus(await withExtraByte(pdfs["diploma-01"]), proofs["diploma-01"], "unknown"));
 await record(2, `${SINGLE}.pdf plus one byte, without a proof`, "unknown",
-  await verifierStatus(await sha256Hex(Buffer.concat([await readFile(new URL(`data/single/${SINGLE}.pdf`, APP)), Buffer.from("\n")])), null, "unknown"));
+  await verifierStatus(await withExtraByte(singlePdf), null, "unknown"));
 
 console.log(`Scenario 3: ${REVOKED} revoked`);
-transaction = null;
-if ((await checkDiploma(registry, hashes[REVOKED], proofs[REVOKED])) === "revoked") {
-  console.log("  already revoked on this chain, skipped");
-  transaction = await earlier(registry.filters.DiplomaRevoked(hashes[REVOKED]));
-} else transaction = await send("revoke", registry.revoke(hashes[REVOKED], "End-to-end test revocation"));
-await record(3, `${REVOKED}.pdf with its proof`, "revoked", await verifierStatus(hashes[REVOKED], proofs[REVOKED], "revoked"), transaction);
-const others = [];
-for (const n of names.filter((n) => n !== REVOKED)) others.push(await verifierStatus(hashes[n], proofs[n], "valid"));
-await record(3, "the 9 other diplomas of the class", "valid", others.every((s) => s === "valid") ? "valid" : others.join(","));
+const revoked = await sendOnce((await checkDiploma(registry, hashes[REVOKED], proofs[REVOKED])) === "revoked",
+  "revoke", () => registry.revoke(hashes[REVOKED], "End-to-end test revocation"),
+  registry.filters.DiplomaRevoked(hashes[REVOKED]));
+await record(3, `${REVOKED}.pdf with its proof`, "revoked",
+  await verifierStatus(hashes[REVOKED], proofs[REVOKED], "revoked"), revoked);
+const others = names.filter((n) => n !== REVOKED);
+let stillValid = 0;
+for (const n of others) if ((await verifierStatus(hashes[n], proofs[n], "valid")) === "valid") stillValid++;
+await record(3, "the other diplomas of the class", `${others.length} valid`, `${stillValid} valid`);
 
 console.log("Scenario 4: an account without ISSUER_ROLE cannot issue");
 const refusal = await registry.connect(unauthorized).issue.staticCall(ethers.id("not-allowed")).then(
@@ -114,8 +118,8 @@ await record(6, "diploma-02.pdf with the proof of diploma-03", "unknown",
   await verifierStatus(hashes["diploma-02"], proofs["diploma-03"], "unknown"));
 
 await mkdir(RESULTS, { recursive: true });
-const file = new URL(`e2e-${networkName}.json`, RESULTS);
-await writeFile(file, JSON.stringify({
+const resultsFile = new URL(`e2e-${networkName}.json`, RESULTS);
+await writeFile(resultsFile, JSON.stringify({
   date: new Date().toISOString(),
   network: appNetwork.name,
   chainId: appNetwork.chainId,
@@ -124,4 +128,4 @@ await writeFile(file, JSON.stringify({
   readsFrom: appNetwork.verifierRpc,
   scenarios,
 }, null, 2) + "\n");
-console.log(`End-to-end check passed: scenarios 1 to 6, written to results/validation/e2e-${networkName}.json`);
+console.log(`End-to-end check passed: scenarios 1 to 6, written to ${fileURLToPath(resultsFile)}`);
