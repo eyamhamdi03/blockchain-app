@@ -15,7 +15,7 @@ Tested with Node.js 22.24, Hardhat 3.25 and solc 0.8.28. Library versions are fi
 | `npm test` | Run the unit tests on Hardhat's simulated network (no Geth needed) |
 | `npm run gas` | Measure the gas cost of issuing diplomas (see below) |
 | `npx hardhat run scripts/deploy.js --network poa` (or `pow`) | Deploy on a private network and write its address in the app config |
-| `npx hardhat run scripts/check-e2e.js --network poa` (or `pow`) | End-to-end check with the app's sample class |
+| `npx hardhat run scripts/check-e2e.js --network poa` (or `pow`) | Run validation scenarios 1 to 6 and save the results in `results/validation/` |
 
 On Windows, if PowerShell refuses `npm` or `npx`, use `npm.cmd` and `npx.cmd`.
 
@@ -65,15 +65,22 @@ then issue the classes again: the diplomas recorded before are gone.
 
 `check-e2e.js` sends its transactions, and checks which steps are already done, through the
 University node. It checks every result from the Verifier node (8044 or 8144) with the app's own
-code in `app/lib`:
+code in `app/lib`. It covers validation scenarios 1 to 6 of the project guide:
 
-1. an account without `ISSUER_ROLE` cannot issue;
-2. the class `INSAT-GL-2026` (`app/data/batches/`) is issued and `diploma-01` is valid;
-3. `diploma-10` is revoked and shows as revoked;
-4. `diploma-01` with one extra byte shows as unknown;
-5. the whole class reads back as 9 valid and 1 revoked.
+| Scenario | What the script does | Expected from the Verifier |
+| --- | --- | --- |
+| 1. Issued by the University, verified by the Verifier | issues `app/data/single/diploma-11.pdf` alone | valid, without a proof |
+| 2. Modified PDF | adds one byte to `diploma-01` and to `diploma-11` | unknown |
+| 3. Revoked diploma | revokes `diploma-10` of the class | revoked; the 9 others stay valid |
+| 4. Unauthorized account | calls `issue` from account 2, which has no role | `AccessControlUnauthorizedAccount` |
+| 5. Batch diploma with its proof | issues the class `INSAT-GL-2026` (`app/data/batches/`) | `diploma-01` valid |
+| 6. Modified Merkle proof | changes one hash of the proof of `diploma-02`, then uses the proof of `diploma-03` | unknown |
 
-Steps already done on the chain are skipped, so the script can run again.
+Scenarios 7 and 8 (a restarted node, a partition) are the network tests in `network/resilience.js`.
+
+Steps already done on the chain are skipped, so the script can run again. It writes
+`results/validation/e2e-<network>.json`: each scenario with its result, the transaction and block
+that did it (found in the contract's events when an earlier run did it) and the Verifier's block.
 
 ## Roles
 
