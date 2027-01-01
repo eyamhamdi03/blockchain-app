@@ -1,5 +1,5 @@
 {
-  "date": "2027-01-01T13:21:04.989Z",
+  "date": "2027-01-01T13:37:42.832Z",
   "conditions": {
     "network": "Hardhat edr-simulated",
     "hardfork": "london",
@@ -14,7 +14,7 @@
     "issuer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
     "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
     "notes": [
-      "gasUsed comes from transaction receipts; each scenario uses a newly deployed contract.",
+      "Issuing, deployment and revoke values are gasUsed from transaction receipts; each scenario uses a newly deployed contract.",
       "verify and verifyBatch are view functions: the values are eth_estimateGas of a transaction calling them, including the 21000 base cost. A verifier's eth_call costs nothing.",
       "The Merkle tree is built off-chain with StandardMerkleTree, leaf type bytes32, as in app/lib/merkle.js."
     ]
