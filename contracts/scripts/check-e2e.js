@@ -16,7 +16,8 @@ const names = Array.from({ length: 10 }, (_, i) => `diploma-${String(i + 1).padS
 const { ethers, networkName } = await network.create();
 const [, university, unauthorized] = await ethers.getSigners();
 const config = JSON.parse(await readFile(new URL("web/config.json", APP), "utf8"));
-const target = config.networks.find((n) => n.chainId === Number((await ethers.provider.getNetwork()).chainId));
+const chainId = Number((await ethers.provider.getNetwork()).chainId);
+const target = config.networks.find((n) => n.chainId === chainId);
 if (!target?.contractAddress) throw new Error(`No contract address for ${networkName} in app/web/config.json`);
 
 const pdfs = Object.fromEntries(await Promise.all(names.map(async (n) => [n, await readFile(new URL(`data/diplomas/${n}.pdf`, APP))])));
