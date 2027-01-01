@@ -1,7 +1,3 @@
-// npx hardhat run scripts/check-e2e.js --network <pow|poa>
-// End-to-end check with the app's sample class: the University issues and revokes through its node,
-// and every status is read back from the Verifier node with the app's own code (app/lib).
-// Safe to run again: steps already done on this chain are skipped.
 import { readFile } from "node:fs/promises";
 import { network } from "hardhat";
 import { sha256Hex } from "../../app/lib/hash.js";

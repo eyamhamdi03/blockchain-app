@@ -1,11 +1,8 @@
-// npx hardhat run scripts/deploy.js --network <pow|poa>
-// Deploys CertificateRegistry, checks the roles, records the deployment and updates the app config.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { network } from "hardhat";
 
-const UNIVERSITY = "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"; // Hardhat test account 1
-// Clique with three signers: two blocks are enough to rule out a reorg (report, section 4.3).
-// PoW gives no absolute guarantee, the risk only drops with each block.
+const UNIVERSITY = "0x70997970C51812dc3A010C7d01b50e0d17dc79C8";
+// Two blocks rule out a reorg with three Clique signers (report, 4.3). PoW has no such bound.
 const CONFIRMATIONS = { poa: 2, pow: 6 };
 const APP_CONFIG = new URL("../../app/web/config.json", import.meta.url);
 
