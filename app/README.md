@@ -3,14 +3,14 @@
 Hashes diploma PDFs, builds the Merkle tree and proofs, and provides two web pages: verification
 (anyone) and issuing/revoking (University). PDFs and names never go on the blockchain.
 
-Tested with Node.js 22.22 and Geth 1.10.15. Library versions are fixed in `package-lock.json`.
+Tested with Node.js 22.24 and Geth 1.11.6. Library versions are fixed in `package-lock.json`.
 
 ## Commands (run in `app/`)
 
 | Command | What it does |
 | --- | --- |
 | `npm ci` | Install the dependencies |
-| `npm test` | Run all tests (the contract tests start a temporary `geth --dev`) |
+| `npm test` | Run all tests. The contract tests compile `contracts/src/CertificateRegistry.sol` and run it on a temporary `geth --dev` |
 | `npm run batch` | Hash the sample PDFs and write the tree and the proofs |
 | `npm run verify -- diploma.pdf proof.json` | Offline check of one proof |
 | `npm start` | Serve the pages at http://127.0.0.1:8000 |
@@ -50,4 +50,14 @@ cheaply and OpenZeppelin's `MerkleProof` uses it.
 The issuing page decrypts the keystore file in the browser and signs there, so the node never needs
 an unlocked account. Use test accounts only.
 
-`test/fixtures/MockRegistry.sol` is only used by the tests.
+The contract tests need Geth. They are skipped if `geth` is not on the PATH, unless `GETH` points
+to a binary, for example the one installed by `node network.js setup`:
+
+```powershell
+$env:GETH = "$env:LOCALAPPDATA\blockchain-tp\dl\geth-windows-amd64-1.11.6-ea9e62ca\geth.exe"
+npm test
+```
+
+`data/single/diploma-11.pdf` is an eleventh fictitious diploma, made with the same template but kept
+out of `data/diplomas/` so the class and its root do not change. It is the sample for issuing a
+diploma alone (validation scenario 1).

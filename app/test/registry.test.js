@@ -1,4 +1,5 @@
-// Runs against a temporary geth --dev chain
+// Runs the real CertificateRegistry on a temporary geth --dev chain.
+// Set GETH to use a binary that is not on the PATH, e.g. the one installed by `node network.js setup`.
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
@@ -6,22 +7,24 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
-import { ContractFactory, JsonRpcProvider, Wallet, parseEther } from "ethers";
+import { ContractFactory, JsonRpcProvider, Wallet, id, parseEther } from "ethers";
 import { sha256Hex } from "../lib/hash.js";
 import { buildTree, createProof } from "../lib/merkle.js";
 import { batchKey, checkDiploma, connect, readProof } from "../lib/registry.js";
 
 const PORT = 18545;
-const skip = spawnSync("geth", ["version"]).status === 0 ? false : "geth is not installed";
+const GETH = process.env.GETH ?? "geth";
+const skip = spawnSync(GETH, ["version"]).status === 0 ? false : "geth is not installed (or set GETH)";
 const require = createRequire(import.meta.url);
 const DIPLOMAS = join(import.meta.dirname, "../data/diplomas");
-let geth, dir, setup, provider, issuer, registry, hashes, tree, network;
+const CONTRACT = join(import.meta.dirname, "../../contracts/src/CertificateRegistry.sol");
+let geth, dir, setup, deployer, provider, issuer, registry, hashes, tree, network;
 
-async function compileMock() {
+async function compileRegistry() {
   const solc = require("solc");
   const input = {
     language: "Solidity",
-    sources: { "Mock.sol": { content: await readFile(join(import.meta.dirname, "fixtures/MockRegistry.sol"), "utf8") } },
+    sources: { "CertificateRegistry.sol": { content: await readFile(CONTRACT, "utf8") } },
     settings: { evmVersion: "paris", outputSelection: { "*": { "*": ["abi", "evm.bytecode.object"] } } },
   };
   const { readFileSync } = require("node:fs");
@@ -29,7 +32,7 @@ async function compileMock() {
   const output = JSON.parse(solc.compile(JSON.stringify(input), { import: findImports }));
   const errors = (output.errors ?? []).filter((e) => e.severity === "error");
   assert.deepEqual(errors, []);
-  return output.contracts["Mock.sol"].MockRegistry;
+  return output.contracts["CertificateRegistry.sol"].CertificateRegistry;
 }
 
 const send = async (transaction) => (await transaction).wait();
@@ -37,9 +40,9 @@ const send = async (transaction) => (await transaction).wait();
 before(async () => {
   if (skip) return;
   dir = await mkdtemp(join(tmpdir(), "diploma-test-"));
-  geth = spawn("geth", ["--dev", "--datadir", dir, "--http", "--http.port", String(PORT),
+  geth = spawn(GETH, ["--dev", "--datadir", dir, "--http", "--http.port", String(PORT),
     "--port", "0", "--nodiscover", "--ipcdisable", "--verbosity", "1"], { stdio: "ignore" });
-  const compiled = await compileMock();
+  const compiled = await compileRegistry();
   setup = new JsonRpcProvider(`http://127.0.0.1:${PORT}`, 1337, { staticNetwork: true, pollingInterval: 100, cacheTimeout: -1 });
   for (let i = 0; ; i++) {
     try { await setup.send("eth_chainId", []); break; } catch (error) {
@@ -47,12 +50,13 @@ before(async () => {
       await new Promise((resolve) => setTimeout(resolve, 200));
     }
   }
+  deployer = await setup.getSigner();
   issuer = Wallet.createRandom().connect(setup);
-  await send((await setup.getSigner()).sendTransaction({ to: issuer.address, value: parseEther("10") }));
-  const mock = await new ContractFactory(compiled.abi, compiled.evm.bytecode.object, issuer).deploy();
-  await mock.waitForDeployment();
+  await send(deployer.sendTransaction({ to: issuer.address, value: parseEther("10") }));
+  const contract = await new ContractFactory(compiled.abi, compiled.evm.bytecode.object, deployer).deploy(issuer.address);
+  await contract.waitForDeployment();
 
-  network = { rpcUrl: `http://127.0.0.1:${PORT}`, chainId: 1337, contractAddress: await mock.getAddress() };
+  network = { rpcUrl: `http://127.0.0.1:${PORT}`, chainId: 1337, contractAddress: await contract.getAddress() };
   ({ provider, registry } = await connect(network));
   const files = (await readdir(DIPLOMAS)).filter((f) => f.endsWith(".pdf")).sort();
   hashes = await Promise.all(files.map(async (f) => sha256Hex(await readFile(join(DIPLOMAS, f)))));
@@ -105,6 +109,14 @@ test("revoking one batch diploma leaves the others valid", { skip }, async () =>
   await send(registry.connect(issuer).revoke(hashes[9], "Administrative error"));
   assert.equal(await checkDiploma(registry, hashes[9], proofFor(hashes[9])), "revoked");
   assert.equal(await checkDiploma(registry, hashes[8], proofFor(hashes[8])), "valid");
+});
+
+test("only the ISSUER account can write, not even the deployer", { skip }, async () => {
+  const hash = await sha256Hex(new TextEncoder().encode("unauthorized diploma"));
+  const unauthorized = (error) => error.data?.startsWith(id("AccessControlUnauthorizedAccount(address,bytes32)").slice(0, 10));
+  await assert.rejects(registry.connect(deployer).issue.staticCall(hash), unauthorized);
+  await assert.rejects(registry.connect(deployer).revoke.staticCall(hashes[0], "Administrative error"), unauthorized);
+  assert.equal(await checkDiploma(registry, hash), "unknown");
 });
 
 test("wrong chain, missing contract and dead node give clear errors", { skip }, async () => {
