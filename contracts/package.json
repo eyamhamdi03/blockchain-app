@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "compile": "hardhat build",
-    "test": "hardhat test"
+    "test": "hardhat test",
+    "gas": "hardhat run scripts/measure-gas.js"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-ethers": "^4.2.3",

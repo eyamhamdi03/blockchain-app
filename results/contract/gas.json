@@ -1,0 +1,146 @@
+{
+  "date": "2027-01-01T13:37:42.832Z",
+  "conditions": {
+    "network": "Hardhat edr-simulated",
+    "hardfork": "london",
+    "chainId": 31337,
+    "hardhat": "3.25.0",
+    "solc": "0.8.28",
+    "evmVersion": "paris",
+    "optimizerRuns": 200,
+    "openzeppelinContracts": "5.6.1",
+    "merkleTree": "1.0.8",
+    "node": "v22.24.0",
+    "issuer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "notes": [
+      "Issuing, deployment and revoke values are gasUsed from transaction receipts; each scenario uses a newly deployed contract.",
+      "verify and verifyBatch are view functions: the values are eth_estimateGas of a transaction calling them, including the 21000 base cost. A verifier's eth_call costs nothing.",
+      "The Merkle tree is built off-chain with StandardMerkleTree, leaf type bytes32, as in app/lib/merkle.js."
+    ]
+  },
+  "single": [
+    {
+      "diplomas": 1,
+      "transactions": 1,
+      "totalGas": 48228,
+      "gasPerDiploma": 48228,
+      "perTransaction": {
+        "min": 48228,
+        "max": 48228,
+        "mean": 48228
+      }
+    },
+    {
+      "diplomas": 10,
+      "transactions": 10,
+      "totalGas": 482280,
+      "gasPerDiploma": 48228,
+      "perTransaction": {
+        "min": 48228,
+        "max": 48228,
+        "mean": 48228
+      }
+    },
+    {
+      "diplomas": 50,
+      "transactions": 50,
+      "totalGas": 2411316,
+      "gasPerDiploma": 48226.32,
+      "perTransaction": {
+        "min": 48204,
+        "max": 48228,
+        "mean": 48226.32
+      }
+    },
+    {
+      "diplomas": 100,
+      "transactions": 100,
+      "totalGas": 4822572,
+      "gasPerDiploma": 48225.72,
+      "perTransaction": {
+        "min": 48204,
+        "max": 48228,
+        "mean": 48225.72
+      }
+    }
+  ],
+  "batch": [
+    {
+      "diplomas": 1,
+      "transactions": 1,
+      "totalGas": 48910,
+      "gasPerDiploma": 48910,
+      "verifyBatchEstimate": {
+        "min": 27806,
+        "max": 27806,
+        "mean": 27806,
+        "proofLength": {
+          "min": 0,
+          "max": 0,
+          "mean": 0
+        }
+      }
+    },
+    {
+      "diplomas": 10,
+      "transactions": 1,
+      "totalGas": 48910,
+      "gasPerDiploma": 4891,
+      "verifyBatchEstimate": {
+        "min": 30065,
+        "max": 30844,
+        "mean": 30379.2,
+        "proofLength": {
+          "min": 3,
+          "max": 4,
+          "mean": 3.4
+        }
+      }
+    },
+    {
+      "diplomas": 50,
+      "transactions": 1,
+      "totalGas": 48898,
+      "gasPerDiploma": 977.96,
+      "verifyBatchEstimate": {
+        "min": 31557,
+        "max": 32342,
+        "mean": 32116.56,
+        "proofLength": {
+          "min": 5,
+          "max": 6,
+          "mean": 5.72
+        }
+      }
+    },
+    {
+      "diplomas": 100,
+      "transactions": 1,
+      "totalGas": 48898,
+      "gasPerDiploma": 488.98,
+      "verifyBatchEstimate": {
+        "min": 32272,
+        "max": 33097,
+        "mean": 32852.28,
+        "proofLength": {
+          "min": 6,
+          "max": 7,
+          "mean": 6.72
+        }
+      }
+    }
+  ],
+  "reference": {
+    "deploy": 701333,
+    "revoke": {
+      "gasUsed": 50073,
+      "reasonBytes": 26
+    },
+    "verifyEstimate": {
+      "valid": 26314,
+      "revoked": 26303,
+      "unknown": 24125
+    }
+  }
+}
