@@ -42,11 +42,13 @@ def gas():
         ax.grid(axis="y", color=GRID, lw=0.8)
         ax.set_axisbelow(True)
     axes[0].set_ylim(bottom=0, top=axes[0].get_ylim()[1] * 1.08)
-    axes[1].set_ylim(200, 150_000)
+    per_diploma = [row["gasPerDiploma"] for name in SERIES for row in data[name]]
+    axes[1].set_ylim(min(per_diploma) / 2, max(per_diploma) * 3)
     axes[0].legend(frameon=False, loc="upper left")
     c = data["conditions"]
+    optimizer = "optimiseur désactivé" if c["optimizerRuns"] is None else f"optimiseur {c['optimizerRuns']} runs"
     fig.text(0.01, 0.01, f"gasUsed des reçus de transaction. Hardhat {c['hardhat']} (hardfork {c['hardfork']}), "
-             f"solc {c['solc']}, evmVersion {c['evmVersion']}, optimiseur {c['optimizerRuns']} runs.", color=MUTED, fontsize=9)
+             f"solc {c['solc']}, evmVersion {c['evmVersion']}, {optimizer}.", color=MUTED, fontsize=9)
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     fig.savefig(RESULTS / "gas.png", dpi=160)
 
