@@ -31,8 +31,9 @@ def gas():
             shown = range(len(sizes)) if scale == "log" and name == "batch" else [len(sizes) - 1]
             for i in shown:
                 above = name == "single" or scale == "linear"
-                ax.annotate(spaced(values[i]), (sizes[i], values[i]), xytext=(0, 9 if above else -15),
-                            textcoords="offset points", ha="center", fontweight="bold", fontsize=9)
+                first = i == 0 and not above
+                ax.annotate(spaced(values[i]), (sizes[i], values[i]), xytext=(8 if first else 0, 9 if above else -15),
+                            textcoords="offset points", ha="left" if first else "center", fontweight="bold", fontsize=9)
         ax.set_yscale(scale)
         ax.set_xticks(sizes)
         ax.set_xlabel("Nombre de diplômes N")
