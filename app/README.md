@@ -43,7 +43,8 @@ cheaply and OpenZeppelin's `MerkleProof` uses it.
    - `hash` is a `bytes32`;
    - `verify` and `verifyBatch` return `0` unknown, `1` valid, `2` revoked.
 3. Start the University and Verifier nodes with `--http --http.api eth,net,web3
-   --http.corsdomain http://127.0.0.1:8000`, otherwise the browser blocks the requests.
+   --http.corsdomain http://127.0.0.1:8000,http://localhost:8000` (the two names of the page's
+   origin), otherwise the browser blocks the requests.
 4. The University account needs the ISSUER role and some ether on the private network.
 
 The issuing page decrypts the keystore file in the browser and signs there, so the node never needs

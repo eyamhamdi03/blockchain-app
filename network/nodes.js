@@ -71,7 +71,7 @@ function gethArgs(network, node) {
     "--config", join(node.dir, "config.toml"), "--datadir", node.dir, "--identity", node.actor,
     "--networkid", network.chainId, "--nodiscover", "--nat", "none", "--nodekeyhex", node.nodeKey, "--ipcpath", node.ipc,
     "--http", "--http.addr", "127.0.0.1", "--http.port", node.httpPort, "--http.api", "eth,net,web3",
-    "--http.corsdomain", "http://127.0.0.1:8000", "--authrpc.port", node.authPort,
+    "--http.corsdomain", "http://127.0.0.1:8000,http://localhost:8000", "--authrpc.port", node.authPort,
     // archive: every block's state is written to disk, so a killed node restarts where it stopped.
     "--syncmode", "full", "--gcmode", "archive", "--cache", "128",
     "--mine", "--miner.etherbase", node.sealer.address,
