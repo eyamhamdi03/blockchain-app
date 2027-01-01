@@ -27,7 +27,6 @@ def gas():
             values = [row[key] for row in data[name]]
             ax.plot(sizes, values, style, color=color, marker=marker, ms=8, lw=2, label=label,
                     markeredgecolor="white", markeredgewidth=1.5)
-            # Linear panel: only the last point, the log panel shows the batch's fall point by point
             shown = range(len(sizes)) if scale == "log" and name == "batch" else [len(sizes) - 1]
             for i in shown:
                 above = name == "single" or scale == "linear"
