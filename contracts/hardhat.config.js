@@ -2,6 +2,9 @@ import hardhatEthers from "@nomicfoundation/hardhat-ethers";
 import hardhatNodeTestRunner from "@nomicfoundation/hardhat-node-test-runner";
 import { defineConfig } from "hardhat/config";
 
+// TEST KEYS ONLY: Hardhat's public mnemonic, funded in both genesis files.
+const TEST_ACCOUNTS = { mnemonic: "test test test test test test test test test test test junk", count: 3 };
+
 export default defineConfig({
   plugins: [hardhatEthers, hardhatNodeTestRunner],
   paths: { sources: "src" },
@@ -15,5 +18,7 @@ export default defineConfig({
   },
   networks: {
     default: { type: "edr-simulated", hardfork: "london" },
+    pow: { type: "http", url: "http://127.0.0.1:8042", chainId: 42, accounts: TEST_ACCOUNTS },
+    poa: { type: "http", url: "http://127.0.0.1:8142", chainId: 43, accounts: TEST_ACCOUNTS },
   },
 });
