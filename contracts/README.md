@@ -13,6 +13,66 @@ Tested with Node.js 22.24, Hardhat 3.25 and solc 0.8.28. Library versions are fi
 | `npm ci` | Install the dependencies |
 | `npm run compile` | Compile the contract into `artifacts/` |
 | `npm test` | Run the unit tests on Hardhat's simulated network (no Geth needed) |
+| `npx hardhat run scripts/deploy.js --network poa` (or `pow`) | Deploy on a private network and write its address in the app config |
+| `npx hardhat run scripts/check-e2e.js --network poa` (or `pow`) | End-to-end check with the app's sample class |
+
+On Windows, if PowerShell refuses `npm` or `npx`, use `npm.cmd` and `npx.cmd`.
+
+## Deployment on the private networks
+
+The networks must be running first (see [network/README.md](../network/README.md)):
+
+```
+cd network
+node network.js setup        # once
+node network.js start poa    # or pow, or both without a name
+cd ../contracts
+npm ci
+npx hardhat run scripts/deploy.js --network poa
+npx hardhat run scripts/check-e2e.js --network poa
+```
+
+`hardhat.config.js` defines two networks, both on the University node:
+
+| Network | RPC | chainId | Confirmations waited |
+| --- | --- | --- | --- |
+| `poa` | `http://127.0.0.1:8142` | 43 | 2 |
+| `pow` | `http://127.0.0.1:8042` | 42 | 6 |
+
+With three Clique signers, two blocks rule out a reorganization (report, section 4.3). PoW gives no
+such guarantee, so the script waits longer.
+
+Accounts come from Hardhat's public test mnemonic: account 0 deploys and becomes ADMIN, account 1
+(the University, `0x70997970C51812dc3A010C7d01b50e0d17dc79C8`) receives `ISSUER_ROLE`.
+The URLs, chainIds and mnemonic repeat `network/config.js`, the reference for the networks: change
+both together.
+
+`deploy.js`:
+
+1. refuses any network other than `pow` and `poa`, and checks the chainId and the deployer's balance;
+2. deploys `CertificateRegistry(university)` and waits for the confirmations;
+3. checks the roles: the deployer is ADMIN and not ISSUER, the University is ISSUER;
+4. writes `deployments/<network>.json` (address, transaction, block, chainId, date);
+5. puts the address in the matching entry of `app/web/config.json`.
+
+The deployer sends no other transaction, so on a new chain the contract always gets the same
+address (it depends only on the deployer and its nonce, 0). The committed `config.json` is then
+still right after a redeployment, provided the deployment is the deployer's first transaction.
+
+**`node network.js reset` deletes the chain, and the contract with it.** Deploy again afterwards,
+then issue the classes again: the diplomas recorded before are gone.
+
+`check-e2e.js` sends its transactions, and checks which steps are already done, through the
+University node. It checks every result from the Verifier node (8044 or 8144) with the app's own
+code in `app/lib`:
+
+1. an account without `ISSUER_ROLE` cannot issue;
+2. the class `INSAT-GL-2026` (`app/data/batches/`) is issued and `diploma-01` is valid;
+3. `diploma-10` is revoked and shows as revoked;
+4. `diploma-01` with one extra byte shows as unknown;
+5. the whole class reads back as 9 valid and 1 revoked.
+
+Steps already done on the chain are skipped, so the script can run again.
 
 ## Roles
 

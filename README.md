@@ -11,4 +11,12 @@ class, is recorded on the chain.
 | [results/](results/) | Measurements, figures and synchronization proofs |
 | [report/](report/) | Report sections |
 
-Start with the network, then deploy the contract, then run the application.
+Start with the network, then deploy the contract, then run the application:
+
+```
+cd network && npm ci && node network.js setup && node network.js start poa
+cd ../contracts && npm ci && npx hardhat run scripts/deploy.js --network poa
+cd ../app && npm ci && npm start
+```
+
+Use `pow` instead of `poa` for the PoW network. After `node network.js reset`, deploy the contract again.

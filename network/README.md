@@ -59,8 +59,8 @@ The issuing page needs `keystore/university.json` from the data folder, with pas
 
 **These keys are public. Never use them outside this private network.**
 
-After deploying, put the contract address in `app/web/config.json`. A `reset` deletes the contract,
-so it must then be deployed again.
+To deploy the contract, see [contracts/README.md](../contracts/README.md): the script writes the
+address in `app/web/config.json`. A `reset` deletes the contract, so it must then be deployed again.
 
 ## Design choices
 
