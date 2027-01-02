@@ -1,0 +1,94 @@
+{
+  "date": "2027-01-02T14:10:27.141Z",
+  "network": "PoW",
+  "chainId": 42,
+  "contract": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "writesTo": "http://127.0.0.1:8042",
+  "readsFrom": "http://127.0.0.1:8044",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "description": "diploma-11.pdf issued alone, checked without a proof",
+      "expected": "valid",
+      "observed": "valid",
+      "transaction": {
+        "hash": "0xe10883792adbb0792c764410d2c66fa100253d3c3eddc971c4f61738fd54f551",
+        "block": 130,
+        "gasUsed": 48228
+      },
+      "verifierBlock": 130
+    },
+    {
+      "scenario": 5,
+      "description": "diploma-01.pdf with its proof, batch root 0xf6fed8c2fd78fd76e08d807440c862fb74c0ad7a00696af2602d20784caba7a8",
+      "expected": "valid",
+      "observed": "valid",
+      "transaction": {
+        "hash": "0x5629b7386d9ef8072f399cda75abf54f423a8ff82304b00a37b5dfd52d999c04",
+        "block": 132,
+        "gasUsed": 48898
+      },
+      "verifierBlock": 132
+    },
+    {
+      "scenario": 2,
+      "description": "diploma-01.pdf plus one byte, with the proof of diploma-01",
+      "expected": "unknown",
+      "observed": "unknown",
+      "transaction": null,
+      "verifierBlock": 132
+    },
+    {
+      "scenario": 2,
+      "description": "diploma-11.pdf plus one byte, without a proof",
+      "expected": "unknown",
+      "observed": "unknown",
+      "transaction": null,
+      "verifierBlock": 133
+    },
+    {
+      "scenario": 3,
+      "description": "diploma-10.pdf with its proof",
+      "expected": "revoked",
+      "observed": "revoked",
+      "transaction": {
+        "hash": "0xe91bdfa9176c69ed267f022887d9641c1c997589f2f06b6c4b1074c917b1928d",
+        "block": 134,
+        "gasUsed": 50085
+      },
+      "verifierBlock": 134
+    },
+    {
+      "scenario": 3,
+      "description": "the other diplomas of the class",
+      "expected": "9 valid",
+      "observed": "9 valid",
+      "transaction": null,
+      "verifierBlock": 134
+    },
+    {
+      "scenario": 4,
+      "description": "issue() from 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "expected": "AccessControlUnauthorizedAccount",
+      "observed": "AccessControlUnauthorizedAccount",
+      "transaction": null,
+      "verifierBlock": 134
+    },
+    {
+      "scenario": 6,
+      "description": "diploma-02.pdf with the first proof hash replaced",
+      "expected": "unknown",
+      "observed": "unknown",
+      "transaction": null,
+      "verifierBlock": 134
+    },
+    {
+      "scenario": 6,
+      "description": "diploma-02.pdf with the proof of diploma-03",
+      "expected": "unknown",
+      "observed": "unknown",
+      "transaction": null,
+      "verifierBlock": 135
+    }
+  ]
+}
